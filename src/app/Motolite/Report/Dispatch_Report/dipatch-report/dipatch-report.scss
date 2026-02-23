@@ -1,0 +1,74 @@
+.card {
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+h5 {
+  color: #333;
+}
+
+.table thead th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+// .table td, .table th {
+//   //vertical-align: middle;
+// }
+.table {
+  table-layout: fixed !important;
+  width: 100% !important;
+}
+
+/* .table th, .table td {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+} */
+
+// tbody tr:has(td:empty) {
+//   display: none !important;
+// }
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+
+button {
+  min-width: 120px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.btn-success {
+  background-color: #16a34a;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #15803d;
+}
+
+/* Add spacing for summary row */
+.table tfoot td {
+  background: #f6fff6;
+  font-weight: bold;
+  color: #15803d;
+}
+
+.form-label {
+  margin-bottom: 0.25rem;
+}
+
+// .table th, .table td {
+//   padding: 0.5rem 0.75rem;
+// }
+
+.table-striped > tbody > tr:nth-of-type(odd) {
+  background-color: #f9fafb;
+}
+
+.table-hover > tbody > tr:hover {
+  background-color: #e6f7ff;
+}

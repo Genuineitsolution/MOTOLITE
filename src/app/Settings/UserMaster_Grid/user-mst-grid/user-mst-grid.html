@@ -1,0 +1,159 @@
+<div class="card shadow-sm bg-white p-4 mt-3">
+  <!-- <div class="d-flex justify-content-center align-items-center mb-3">
+    <h5 class="fw-bold mb-0 text-center">Date Wise Booking Report</h5>
+  </div> -->
+  
+<div class="d-flex justify-content-between align-items-center mb-3 p-3 rounded"
+     style="background-color: #0A214B; color: white;">
+  
+  <h5 class="fw-bold mb-0" style="color: white;">
+    USER MASTER GRID
+  </h5>
+
+  <input 
+    type="text" 
+    class="form-control w-auto"
+    placeholder="Name,Mobile No..." 
+    [(ngModel)]="searchText"
+    (change)="applyFilteronTextbox()" 
+    (input)="applyFilteronTextbox()"
+    style="color: black; background-color: white;"
+  />
+
+
+
+
+  
+
+
+</div>
+
+
+  <!-- Filters Row -->
+  <div class="row mb-3">
+    <!-- From Date -->
+    <!-- <div class="col-md-3">
+      <label class="form-label fw-semibold">From Date</label>
+      <input type="date" class="form-control" [(ngModel)]="fromDate" />
+    </div>
+
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">To Date</label>
+      <input type="date" class="form-control" [(ngModel)]="toDate" />
+    </div> -->
+
+    <!-- First Dropdown -->
+    <!-- <div class="col-md-3">
+      <label class="form-label fw-semibold">Donor Type</label>
+      <select class="form-select" [(ngModel)]="selectedDonorType" >
+        <option value="">Select</option>
+        <option *ngFor="let t of donorTypes" [value]="t">{{t}}</option>
+      </select>
+    </div> -->
+
+    <!-- Second Dropdown -->
+    <!-- <div class="col-md-3">
+      <label class="form-label fw-semibold">Occasion Type</label>
+        <select class="form-select" [(ngModel)]="selectedOccasion" (change)="applyFilters()">
+
+        <option value="">Select</option>
+        <option *ngFor="let o of occasionTypes" [value]="o.RGV_ReferenceName">{{o.RGV_ReferenceName}}</option>
+      </select>
+    </div> -->
+
+      <!-- Meals Type -->
+    <!-- <div class="col-md-3">
+      <label class="form-label fw-semibold">Meals Type</label>
+     
+        <select class="form-select" [(ngModel)]="selectedMealsType" (change)="applyFilters()">
+
+        <option value="">Select</option>
+        <option *ngFor="let m of mealsTypes" [value]="m.RGV_ReferenceName">
+          {{ m.RGV_ReferenceName }}
+        </option>
+      </select>
+    </div> -->
+  </div>
+
+  <!-- Buttons 
+  <div class="mb-3 text-center">
+    <button class="btn btn-success me-2" (click)="Getreport()">
+      <i class="fa fa-eye me-1"></i> Show
+    </button>
+    <button class="btn btn-primary me-2" (click)="exportExcel()">
+      <i class="fa fa-file-excel me-1"></i> Excel
+    </button>
+    <button class="btn btn-danger me-2" (click)="exportPdf()">
+      <i class="fa fa-file-pdf me-1"></i> PDF
+    </button>
+
+  -->
+    <!-- <button class="btn btn-warning" (click)="consolidateReport()">
+      <i class="fa fa-layer-group me-1"></i> Consolidate Report
+    </button> -->
+  
+  <!--<div class="form-check">
+      <input
+        type="checkbox"
+        class="form-check-input"
+        id="organization"
+        name="donorType"
+        (click)="openVisitingDonor()"
+        [(ngModel)]="donation.BD_DonarType"
+        value="New Donor"
+      />
+      <label class="form-check-label" for="organization">Visiting</label>
+    </div>-->
+
+  <!-- Report Table -->
+  
+
+<div class="row mt-3">
+  <!-- Table Section -->
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="table-light">
+        <tr style="background-color:#0A214B; color:white;">
+          <th>#</th>
+          <th>Action</th>
+          <th>User Name</th>
+          <th>User Id</th>
+          <th>Password</th>
+          <th>Rights</th>
+       
+          
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let page of paginatedBookingList;let i= index">
+         <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+         <td>
+            <button class="btn btn-info btn-sm" >
+              <!-- (click)="viewWarranty(page.SD_ID) -->
+              <i class="fa fa-eye">
+                View
+              </i>
+            </button>
+          </td>
+          <td>{{ page.WEB_UM_Full_Name }}</td>
+           <td>{{ page.WEB_UM_User_Name }}</td>
+          <td>{{ page.WEB_UM_Password }}</td>
+          <td>{{ page.WEB_UM_Rights }}</td>
+          
+          
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- No Data Message -->
+  <div *ngIf="paginatedBookingList.length === 0" class="text-center text-muted mt-4">
+    <p>No donor details available for the selected criteria.</p>
+  </div>
+   <div class="d-flex justify-content-between align-items-center mt-3">
+    <button class="btn btn-outline-primary" [disabled]="currentPage === 1" (click)="previousPage()">Previous</button>
+    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+    <button class="btn btn-outline-primary" [disabled]="currentPage === totalPages" (click)="nextPage()">Next</button>
+  </div>
+</div></div> 

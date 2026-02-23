@@ -1,0 +1,65 @@
+.display-label {
+  display: block;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.attachment-row {
+  display: flex;
+  gap: 15px;
+}
+
+.attachment-image {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  border: 1px solid #ccc;
+  padding: 3px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.2s;
+}
+.attachment-image:hover {
+  transform: scale(1.05);
+}
+
+/* FULL SCREEN CENTER POPUP */
+.image-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* BIG IMAGE IN CENTER */
+.image-popup-content {
+  max-width: 60%;
+  max-height: 90%;
+  border-radius: 8px;
+  box-shadow: 0px 0px 20px #000;
+}
+
+.bg-light-info {
+  background-color: #e0f3ff;
+}
+.bg-light-warning {
+  background-color: #fff6e0;
+}
+.bg-light-success {
+  background-color: #e7f9ed;
+}
+.bg-light-secondary {
+  background-color: #f0f0f5;
+}
+.bg-light-primary {
+  background-color: #e9f0ff;
+}

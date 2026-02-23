@@ -1,0 +1,51 @@
+<div class="login-wrapper">
+  <div class="login-card">
+    
+    <h1 class="title">Welcome Back</h1>
+    <p class="subtitle">Login to your account</p>
+
+    <form>
+      <div class="form-group">
+        <label for="username" class="form-label">Username</label>
+        <input 
+          type="text" 
+          id="username" 
+          class="form-control"
+          placeholder="Enter your username"
+          [(ngModel)]="username"
+          name="username"
+          (keydown.enter)="userpassword.focus()"
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          class="form-control"
+          placeholder="Enter your password"
+          [(ngModel)]="password"
+          name="password"
+          #userpassword 
+          (keydown.enter)="onLogin()"
+        />
+      </div>
+
+      <button 
+        type="button" 
+        class="btn login-btn" 
+        (click)="onLogin()"
+      >
+        Login<span *ngIf="btndisable"  class="spinner-border spinner-border-sm" role="status"
+                        aria-hidden="true"></span>
+      </button>
+    </form>
+
+    <!-- FIXED: Your register link MUST be inside login-card (after form) -->
+     
+    <a routerLink="/register" class="register-link">Register here</a>
+   
+
+  </div>
+</div>

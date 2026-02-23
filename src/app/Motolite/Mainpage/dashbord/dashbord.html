@@ -1,0 +1,127 @@
+<div class="layout" >
+  <!-- Sidebar -->
+  <aside class="sidebar" [class.collapsed]="appservice.iscollap">
+    <h2 class="brand">MOTOLITE</h2>
+
+   <!-- <ul class="menu"> -->
+  <!-- <li *ngFor="let m of menuList" class="menu-item">
+
+    <div class="module" (click)="toggleSubmenu(m)">
+      {{ m.title }}
+      <span class="arrow">{{ m.open ? '▲' : '▼' }}</span>
+    </div>
+
+    <ul class="submenu" *ngIf="m.open">
+      <li
+        *ngFor="let sub of m.SubMenu"
+        (click)="openPage(sub)"
+        [routerLink]="sub.route"
+      >
+        {{ sub.name }}
+      </li>
+    </ul>
+
+  </li> -->
+
+ <ul class="menu">
+  <li *ngFor="let menu of menuList">
+    <div class="module" (click)="toggleSubmenu(menu)">
+      {{ menu.WEB_MM_Display_Name }}
+      <span class="arrow">{{ menu.open ? '▲' : '▼' }}</span>
+    </div>
+
+    <ul class="submenu" *ngIf="menu.open && menu.children?.length">
+      <li *ngFor="let child of menu.children" class="submenu-item"
+  (click)="goTo(child.route)">
+         <!-- [routerLink]="child.route"> -->
+          {{ child.WEB_MM_Display_Name }}
+       
+      </li>
+    </ul>
+  </li>
+</ul>
+       <!-- <li *ngFor="let m of menuList" class="menu-item">
+        <div class="module" (click)="toggleSubmenu(m)">
+          {{ m.Module }}
+          <span class="arrow">{{ m.open ? '▲' : '▼' }}</span>
+        </div>
+
+        <ul class="submenu" *ngIf="m.open">
+          <li *ngFor="let sub of m.SubMenu" (click)="openPage(sub)" [routerLink]="sub.RouterLink">
+            {{ sub.DisplayName }}
+          </li>
+        </ul>
+      </li> 
+    </ul> -->
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="main-area">
+    <!-- Header -->
+
+    <style>
+      .navbar {
+        background: linear-gradient(90deg, #195fc9, #144369);
+        padding: 12px 20px;
+        /* border-radius: 8px; */
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      }
+
+      .navbar-brand {
+        font-size: 20px;
+        font-weight: 600;
+        color: white !important;
+      }
+
+      .navbar-text {
+        font-size: 15px;
+        font-weight: 500;
+        text-align: right;
+        color: #ffffff;
+        line-height: 18px;
+      }
+
+      .navbar .container-fluid {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .navbar .d-flex {
+        align-items: center;
+      }
+    </style>
+      <nav class="navbar navbar-light bg-light">
+        <div class="container-fluid">
+           <button class="btn btn-sm btn-light me-3" (click)="togglemenupage()">
+      <i class="bi bi-list" ></i>
+    </button>
+          <a class="navbar-brand" href="#">Motolite Venue</a>
+          <div class="d-flex">
+            <span class="navbar-text">
+              {{ appservice.username }}<br />
+              Motolite Pvt Ltd
+            </span>
+            <div class="dropdown-menu-custom" *ngIf="profileMenuOpen">
+      <button class="dropdown-item" (mouseleave)="toggleProfileMenu()" (click)="logout()">Logout</button>
+    </div>
+          </div>
+         
+        </div>
+          
+      </nav>
+     
+    <!-- <header class="header">
+      <div class="title">Dashboard Overview</div>
+      <div class="user-info">
+        {{ appservice.username }}<br>
+        Motolite Pvt Ltd
+      </div>
+    </header> -->
+
+    <!-- Routed Pages Will Load Here -->
+    <div class="page-container">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

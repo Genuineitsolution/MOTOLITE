@@ -1,0 +1,119 @@
+<div class="card shadow-sm border-0 WarrantyReview-form-card">
+  <div class="card-body">
+    <h5 class="fw-bold border-bottom pb-2 mb-4 text-danger">
+      Warratny Review
+    </h5>
+
+    <div class="row">
+      <!-- LEFT COLUMN -->
+      <div class="col-md-6">
+        
+        <!-- Payment Date -->
+        <div class="mb-3 row align-items-center">
+          <label class="col-sm-4 col-form-label fw-bold">Item Code</label>
+          <div class="col-sm-8">
+            <span class="display-label bg-light-info">{{ WarrantyReview.SD_Item_Code  }}</span>
+          </div>
+        </div>
+
+        <!-- Donor Type -->
+        <div class="mb-3 row align-items-center">
+          <label class="col-sm-4 col-form-label fw-bold">Barcode</label>
+          <div class="col-sm-8">
+            <span class="display-label bg-light-warning">{{ WarrantyReview.SD_Barcode }}</span>
+          </div>
+        </div>
+
+        <!-- Mobile No -->
+        <div class="mb-3 row align-items-center">
+          <label class="col-sm-4 col-form-label fw-bold">Customer Name</label>
+          <div class="col-sm-8">
+            <span class="display-label bg-light-primary">{{ WarrantyReview.SD_Customer_name }}</span>
+          </div>
+        </div>
+
+        <!-- Donor Name -->
+        <div class="mb-3 row align-items-center">
+          <label class="col-sm-4 col-form-label fw-bold">Customer Type</label>
+          <div class="col-sm-8">
+            <span class="display-label bg-light-success">{{ WarrantyReview.SD_customerType }}</span>
+          </div>
+        </div>
+
+          <div class="mb-3 row align-items-center">
+          <label class="col-sm-4 col-form-label fw-bold">Bill Date</label>
+          <div class="col-sm-8">
+            <span class="display-label bg-light-warning">{{ WarrantyReview.SD_BillDate }}</span>
+          </div>
+        </div>
+        <!-- Relationship -->
+        <div class="mb-3 row align-items-center">
+          <label class="col-sm-4 col-form-label fw-bold">Mobile No</label>
+          <div class="col-sm-8">
+            <span class="display-label bg-light-secondary">{{ WarrantyReview.SD_CustomerNo }}</span>
+          </div>
+        </div>
+
+        <!-- Occasion Type -->
+       
+
+       
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col-md-6">
+
+        <div class="mb-3 row align-items-center">
+          <label class="col-sm-4 col-form-label fw-bold">Reason</label>
+          <div class="col-sm-8">
+            <textarea class="display-label bg-light-success" readonly>{{ WarrantyReview.SD_Reason }}</textarea>
+          </div>
+        </div>
+
+         <div class="mb-3 row align-items-center">
+          <label class="col-sm-4 col-form-label fw-bold">Claimed Date</label>
+          <div class="col-sm-8">
+            <span class="display-label bg-light-info">{{ WarrantyReview.SD_claim_Date }}</span>
+          </div>
+        </div>
+
+       
+
+        <!-- <div class="mb-3 row align-items-center">
+          <label class="col-sm-4 col-form-label fw-bold">WarrantyReview Date</label>
+          <div class="col-sm-8">
+            <span class="display-label bg-light-info">{{ WarrantyReview.BD_WarrantyReviewDate  }}</span>
+          </div>
+        </div> -->
+<div class="mb-3 row align-items-center">
+          <label class="col-sm-4 col-form-label fw-bold">Action</label>
+          <div class="col-sm-8">
+           
+            <select class="form-select display-label bg-light-info" [(ngModel)]="WarrantyReview.BD_Action">
+              <option value="Rejected">Rejected</option>
+              <option value="Process">Process</option>  
+            </select>
+          </div>
+        </div>
+      
+
+        
+
+        
+         
+      </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="text-end mt-3">
+      <button class="btn btn-primary me-2" (click)="save()">
+        <i class="bi bi-check-circle"></i> Approve
+      </button>
+      <button class="btn btn-secondary" (click)="goback()">
+        <i class="bi bi-arrow-left"></i> Back 
+      </button>
+    </div>
+
+  </div>
+</div>

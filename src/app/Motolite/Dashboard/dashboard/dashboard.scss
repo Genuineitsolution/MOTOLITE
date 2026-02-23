@@ -1,0 +1,90 @@
+.dashboard {
+  padding: 15px;
+}
+
+/* ===== TITLE ===== */
+.title {
+  margin-bottom: 20px;
+  font-weight: 600;
+  font-size: 20px;
+}
+
+/* ===== SUMMARY CARDS ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.card h4 {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 5px;
+}
+
+.card p {
+  font-size: 22px;
+  font-weight: bold;
+  color: #1976d2;
+}
+
+/* ===== CHART SECTION ===== */
+.charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.chart-box {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  height: 300px;
+}
+
+/* Make canvas fill container */
+.chart-box canvas {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ===== MOBILE VIEW ===== */
+@media (max-width: 768px) {
+
+  .cards {
+    grid-template-columns: 1fr 1fr; /* 2 cards per row */
+  }
+
+  .charts {
+    grid-template-columns: 1fr; /* Stack charts vertically */
+  }
+
+  .chart-box {
+    height: 250px;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 480px) {
+
+  .cards {
+    grid-template-columns: 1fr; /* 1 card per row */
+  }
+
+  .chart-box {
+    height: 250px;
+  }
+
+  .card p {
+    font-size: 20px;
+  }
+}

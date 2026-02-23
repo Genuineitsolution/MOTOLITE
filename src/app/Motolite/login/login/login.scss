@@ -1,0 +1,115 @@
+/* Full Background */
+.login-wrapper {
+  height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, #4b79a1, #283e51);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Glass Card */
+.login-card {
+  width: 380px;
+  padding: 35px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-align: center;
+  color: #fff;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 15px;
+  opacity: 0.85;
+  margin-bottom: 25px;
+}
+
+/* Form Labels */
+.form-label {
+  text-align: left;
+  width: 100%;
+  display: block;
+  color: #ffffff;
+  font-weight: 500;
+  margin-bottom: 5px;
+}
+
+/* Inputs */
+.form-control {
+  width: 100%;
+  height: 45px;
+  border-radius: 10px;
+  padding: 10px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Login Button */
+.login-btn {
+  width: 100%;
+  height: 45px;
+  border-radius: 10px;
+  background: #007bff;
+  border: none;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #fff;
+  margin-top: 5px;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #005bbb;
+}
+
+.register-link:hover {
+  text-decoration: underline;
+}
+.register-link {
+  display: block;
+  margin-top: 15px;
+  color: #fff;
+  font-size: 14px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+// /* Register Link Section */
+// .register-link {
+//   margin-top: 18px;
+//   font-size: 15px;
+//   opacity: 0.95;
+//   color: #fff;
+// }
+
+// // .register-link a {
+// //   color: #00c3ff;
+// //   font-weight: 600;
+// //   text-decoration: underline;
+// // }
+// .register-link a {
+//   color: #007bff;   /* or any visible color */
+//   text-decoration: none;
+//   font-weight: 600;
+
+
+// }
+
+
+// .register-link a:hover {
+//   color: #7fe4ff;
+// }

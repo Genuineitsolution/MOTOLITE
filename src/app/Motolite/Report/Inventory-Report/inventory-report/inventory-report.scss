@@ -1,0 +1,32 @@
+.card {
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+h5 {
+  color: #333;
+}
+
+.table thead th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+}
+
+button {
+  min-width: 120px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.btn-success {
+  background-color: #16a34a;
+  border: none;
+}
+
+.btn-success:hover {
+  background-color: #15803d;
+}

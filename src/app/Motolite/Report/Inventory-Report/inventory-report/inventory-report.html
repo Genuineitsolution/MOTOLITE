@@ -1,0 +1,127 @@
+<div class="card shadow-sm bg-white p-4 mt-3">
+  <!-- <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0">Employeewise Booking Report</h5>
+    <input type="text" class="form-control w-25" placeholder="Search..." [(ngModel)]="searchText" />
+  </div> -->
+
+ <div class="row align-items-center mb-3 p-3 rounded"
+     style="background-color:#0A214B;color:white;">
+
+  <!-- Title -->
+  <div class="col-12 col-md-6 text-center text-md-start mb-2 mb-md-0">
+    <h5 class="fw-bold mb-0 text-white">
+      Dispatch Report
+      <!-- Inventory Report (reuse same layout) -->
+    </h5>
+  </div>
+
+  <!-- Search -->
+  <div class="col-12 col-md-6 d-flex justify-content-md-end">
+    <input
+      type="text"
+      class="form-control w-100 w-md-50"
+      placeholder="Name, Mobile No..."
+      [(ngModel)]="searchText"
+      (input)="applyFilteronTextbox()"
+      style="color:black;background-color:white;"
+    />
+  </div>
+
+</div>
+
+
+
+  
+
+  <!-- Filters Row -->
+  <div class="row mb-3">
+    <!-- From Date -->
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">From Date</label>
+      <input type="date" class="form-control" [(ngModel)]="fromDate" />
+    </div>
+
+    <!-- To Date -->
+    <div class="col-md-3">
+      <label class="form-label fw-semibold">To Date</label>
+      <input type="date" class="form-control" [(ngModel)]="toDate" />
+    </div>
+     
+
+    <!-- First Dropdown -->
+    
+
+    <!-- Second Dropdown -->
+    
+
+  <!-- Buttons -->
+  <div class="mb-3 text-center">
+
+   <button class="btn btn-success me-2" (click)="Getreport()">
+      <i class="fa fa-eye me-1"></i> Show
+    </button>
+    <button class="btn btn-primary me-2" (click)="exportExcel()">
+      <i class="fa fa-file-excel me-1"></i> Excel
+    </button>
+    <button class="btn btn-danger me-2" (click)="exportPdf()">
+      <i class="fa fa-file-pdf me-1"></i> PDF
+    </button>
+
+    <!-- <button class="btn btn-warning" (click)="consolidateReport()">
+      <i class="fa fa-layer-group me-1"></i> Consolidate Report
+    </button> -->
+  </div>
+
+  <!-- Report Table -->
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped table-hover align-middle">
+      <thead class="table-light">
+         <tr>
+          <th>#</th>
+          <th>Barcode</th>
+          <th>Serial Barcode</th>
+          <th>Item Code</th>
+            <th>Finishing InStatus</th>
+          <th>Finishing InDate</th>
+            <th>Finishing OutStatus</th>
+          <th>Finishing OutDate</th>
+          <th>Vendor Name</th>
+          <th>Warranty Claim Date</th>
+          <th>Buyer</th>
+        
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let page of paginatedBookingList;let i= index">
+         <td>{{ (currentPage - 1) * itemsPerPage + i + 1 }}</td>
+        
+          <td>{{ page.SD_Barcode }}</td>
+          <td>{{ page.SD_MOQ_Barcode }}</td>
+           <td>{{ page.SD_Item_Code }}</td>
+          <td>{{ page.SD_FinishingInStatus }}</td>
+          <td>{{ page.SD_FinishingInDate }}</td>
+          
+          <td>{{ page.SD_FinishingOutStatus }}</td>
+         
+          <td>{{ page.SD_FinishingOutDate }}</td>
+          <td> {{ page.SD_Customer_name }}</td>
+          <td>{{ page.SD_Claim_Date }}</td>
+          <td *ngIf="page.SD_Claim_Date">{{ page.SD_W_CustomerName }}</td>
+        </tr>
+      </tbody>
+    </table>
+  
+
+  <!-- No Data Message -->
+  <div *ngIf="paginatedBookingList.length === 0" class="text-center text-muted mt-4">
+    <p>No donor details available for the selected criteria.</p>
+  </div>
+   <div class="d-flex justify-content-between align-items-center mt-3">
+    <button class="btn btn-outline-primary" [disabled]="currentPage === 1" (click)="previousPage()">Previous</button>
+    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+    <button class="btn btn-outline-primary" [disabled]="currentPage === totalPages" (click)="nextPage()">Next</button>
+  </div>
+<!-- </div> -->
+   </div>
+</div>

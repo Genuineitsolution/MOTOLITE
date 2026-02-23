@@ -1,0 +1,76 @@
+<div class="card shadow-sm bg-white p-4 mt-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h5 class="mb-0 fw-bold">User Master</h5>
+    <button class="btn btn-primary btn-lm" type="button" (click)="goback()">
+      <i class="fa fa-arrow-left me-1"></i> Back
+    </button>
+  </div>
+
+  <!-- User Master Form -->
+  <form #userForm="ngForm" (ngSubmit)="saveEmployee()" class="row g-3">
+
+    <div class="col-md-6">
+      <label class="form-label fw-semibold">User Name</label>
+      <input type="text"
+             name="empCode"
+             [(ngModel)]="EmployeeDetails.UM_Empcode"
+             class="form-control"
+             required />
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label fw-semibold">User Name</label>
+      <input type="text"
+             name="userName"
+             [(ngModel)]="EmployeeDetails.UM_userName"
+             class="form-control"
+             required />
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label fw-semibold">User ID</label>
+      <input type="text"
+             name="userId"
+             [(ngModel)]="EmployeeDetails.UM_UserID"
+             class="form-control"
+             required />
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label fw-semibold">Password</label>
+      <input type="password"
+             name="password"
+             [(ngModel)]="EmployeeDetails.UM_Password"
+             class="form-control"
+             required />
+    </div>
+
+    <div class="col-md-6">
+      <label class="form-label fw-semibold">Rights</label>
+      <select class="form-control"
+                [(ngModel)]="EmployeeDetails.UM_Rightsid"
+                name="nameis">
+          <option value="">-- Select --</option>
+          <option *ngFor="let m of moduleList" [value]="m.WR_Rightsid">
+            {{ m.WR_RightsName }}
+          </option>
+        </select>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="col-12 text-end mt-3">
+      <button type="submit"
+              class="btn btn-success btn-mm me-2"
+              [disabled]="!userForm.valid">
+        <i class="fa fa-check me-1"></i> Submit
+      </button>
+
+      <button type="reset" class="btn btn-secondary btn-mm">
+        <i class="fa fa-undo me-1"></i> Reset
+      </button>
+    </div>
+
+  </form>
+</div>

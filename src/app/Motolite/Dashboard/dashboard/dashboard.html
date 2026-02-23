@@ -1,0 +1,47 @@
+<div class="dashboard">
+
+  <h2 class="title">Dashboard Overview</h2>
+
+  <!-- Summary Cards -->
+   <div *ngIf="isloading" class="loading">
+    <!-- ⏳ Loading dashboard data... -->
+     <span *ngIf="isloading"  class="spinner-border spinner-border-sm" role="status"
+                        aria-hidden="true"></span>
+  </div>
+  <div *ngIf="!isloading">
+  <div class="cards" >
+    <div class="card">
+      <h4>Total Stock</h4>
+      <p>{{ totalStock }}</p>
+    </div>
+
+    <div class="card">
+      <h4>Barcode In (Today)</h4>
+      <p>{{ barcodeIn }}</p>
+    </div>
+
+    <div class="card">
+      <h4>Barcode Out (Today)</h4>
+      <p>{{ barcodeOut }}</p>
+    </div>
+
+    <div class="card">
+      <h4>Low Stock Items</h4>
+      <p>{{ lowStock }}</p>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts">
+    <div class="chart-box">
+      
+   <canvas #lineChart></canvas>
+
+    </div>
+
+    <div class="chart-box">
+      <canvas #barChart></canvas>
+    </div>
+  </div>
+</div>
+</div>
